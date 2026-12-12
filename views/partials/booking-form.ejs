@@ -1,0 +1,126 @@
+<form class="js-booking-form" action="/api/appointments" method="POST" novalidate aria-labelledby="<%= headingId %>">
+  <div class="form-grid">
+    <div class="field">
+      <label for="<%= idPrefix %>-name">Patient Full Name <span aria-hidden="true">*</span></label>
+      <input
+        type="text"
+        id="<%= idPrefix %>-name"
+        name="patient_name"
+        required
+        minlength="2"
+        autocomplete="name"
+        placeholder="e.g., Ayesha Khan"
+        data-error="<%= idPrefix %>-name-err"
+      >
+      <div id="<%= idPrefix %>-name-err" class="error-msg">Error: Enter the patient’s full name (at least 2 characters).</div>
+    </div>
+
+    <div class="field">
+      <label for="<%= idPrefix %>-phone">Mobile / WhatsApp Number <span aria-hidden="true">*</span></label>
+      <input
+        type="tel"
+        id="<%= idPrefix %>-phone"
+        name="patient_phone"
+        required
+        inputmode="tel"
+        autocomplete="tel"
+        pattern="[+\d\s()-]{7,20}"
+        placeholder="0300-5550148"
+        data-error="<%= idPrefix %>-phone-err"
+      >
+      <div id="<%= idPrefix %>-phone-err" class="error-msg">Error: Enter a valid phone number (e.g., 0300-5550148).</div>
+    </div>
+
+    <div class="field">
+      <label for="<%= idPrefix %>-email">Email Address (Optional)</label>
+      <input
+        type="email"
+        id="<%= idPrefix %>-email"
+        name="patient_email"
+        autocomplete="email"
+        autocorrect="off"
+        autocapitalize="none"
+        spellcheck="false"
+        placeholder="patient@example.pk"
+        data-error="<%= idPrefix %>-email-err"
+      >
+      <div id="<%= idPrefix %>-email-err" class="error-msg">Error: Enter an email in the format name@example.com.</div>
+    </div>
+
+    <div class="field">
+      <label for="<%= idPrefix %>-service">Dental Service <span aria-hidden="true">*</span></label>
+      <select id="<%= idPrefix %>-service" name="service_id" required data-error="<%= idPrefix %>-service-err">
+        <option value="">Choose a treatment</option>
+        <% servicesNav.forEach((srv) => { %>
+          <option value="<%= srv.id %>" <%= String(typeof preService !== 'undefined' ? preService : '') === String(srv.id) ? 'selected' : '' %>>
+            <%= srv.title %> (<%= srv.price_label %>)
+          </option>
+        <% }) %>
+      </select>
+      <div id="<%= idPrefix %>-service-err" class="error-msg">Error: Select the dental treatment you need.</div>
+    </div>
+
+    <div class="field">
+      <label for="<%= idPrefix %>-doctor">Preferred Specialist</label>
+      <select id="<%= idPrefix %>-doctor" name="doctor_id">
+        <option value="">First Available Specialist</option>
+        <% doctorsNav.forEach((doc) => { %>
+          <option value="<%= doc.id %>" <%= String(typeof preDoctor !== 'undefined' ? preDoctor : '') === String(doc.id) ? 'selected' : '' %>>
+            <%= doc.name %> — <%= doc.role %>
+          </option>
+        <% }) %>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="<%= idPrefix %>-date">Preferred Date <span aria-hidden="true">*</span></label>
+      <input
+        type="date"
+        id="<%= idPrefix %>-date"
+        name="appointment_date"
+        required
+        min="<%= todayIso %>"
+        value="<%= todayIso %>"
+        data-error="<%= idPrefix %>-date-err"
+      >
+      <div id="<%= idPrefix %>-date-err" class="error-msg">Error: Choose today or a future clinic date.</div>
+    </div>
+
+    <div class="field field--full">
+      <fieldset class="slots-fieldset">
+        <legend>Available Clinic Time Slots (Rawalpindi PKT) <span aria-hidden="true">*</span></legend>
+        <div class="slots-grid">
+          <% timeSlots.forEach((slot, idx) => { %>
+            <div class="slot-option">
+              <input
+                type="radio"
+                id="<%= idPrefix %>-slot-<%= idx %>"
+                name="appointment_time"
+                value="<%= slot %>"
+                <%= idx === 0 ? 'checked' : '' %>
+                required
+              >
+              <label for="<%= idPrefix %>-slot-<%= idx %>"><%= slot %></label>
+            </div>
+          <% }) %>
+        </div>
+      </fieldset>
+    </div>
+
+    <div class="field field--full">
+      <label for="<%= idPrefix %>-notes">Symptoms or Notes (Optional)</label>
+      <textarea
+        id="<%= idPrefix %>-notes"
+        name="notes"
+        placeholder="Briefly share any sensitivity, toothache location, or preferred call time..."
+      ></textarea>
+    </div>
+  </div>
+
+  <div style="margin-block-start: 1.15rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem;">
+    <span class="field-hint">Instant confirmation · Zero advance payment required</span>
+    <button type="submit" class="btn btn--azure">Reserve Your Spot</button>
+  </div>
+
+  <div class="form-status js-form-status" role="status" aria-live="polite"></div>
+</form>

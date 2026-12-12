@@ -1,0 +1,73 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+
+<main>
+  <section class="subpage-hero">
+    <div class="container">
+      <span class="section-tag section-tag--dark"># About Smile Care</span>
+      <h1>Clinical precision meets <em>warm hospitality</em></h1>
+      <p>Serving families, students, and professionals across Rawalpindi and Islamabad with gentle, ethical dental medicine.</p>
+    </div>
+  </section>
+
+  <section class="section-pad">
+    <div class="container about-grid">
+      <div class="about-media">
+        <img src="/images/clinic-suite.jpg" alt="Modern Smile Care treatment suite in Rawalpindi">
+        <div class="about-float-card">
+          <strong>ISO-Aligned Infection Control</strong>
+          <span>Single-use barriers, ultrasonic washers &amp; Class-B vacuum autoclaves</span>
+        </div>
+      </div>
+
+      <div>
+        <span class="section-tag"># Our Philosophy</span>
+        <h2 class="section-title">Dentistry built on <em>trust</em> and clarity</h2>
+        <p class="section-lead">
+          Too many patients delay dental checkups out of fear of pain or unexpected bills. At Smile Care Rawalpindi, every consultation begins with high-definition intraoral photos on screen so you see exactly what your dentist sees—and agree on a clear PKR plan before any procedure starts.
+        </p>
+        <div class="about-metrics">
+          <div>
+            <span class="metric-val">4,880+</span>
+            <span class="metric-lbl">Successful treatments</span>
+          </div>
+          <div>
+            <span class="metric-val">4</span>
+            <span class="metric-lbl">PMDC specialists</span>
+          </div>
+          <div>
+            <span class="metric-val">6 Days</span>
+            <span class="metric-lbl">Plus Sunday on-call care</span>
+          </div>
+        </div>
+        <div class="hero-cta-row">
+          <button type="button" class="btn btn--primary" data-open-booking>Book Consultation</button>
+          <a href="/team" class="btn btn--outline">Meet the Doctors</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad why-section">
+    <div class="container">
+      <span class="section-tag"># Our Team</span>
+      <h2 class="section-title" style="margin-block-end: 2rem;">Led by <em>PMDC-registered</em> specialists</h2>
+      <div class="team-grid">
+        <% doctors.forEach((doc) => { %>
+          <a href="/team/<%= doc.slug %>" class="doctor-card">
+            <div class="doctor-photo">
+              <img src="<%= doc.image_url %>" alt="<%= doc.name %>">
+            </div>
+            <div class="doctor-body">
+              <h3><%= doc.name %></h3>
+              <span class="doctor-role"><%= doc.role %></span>
+              <span class="doctor-cred"><%= doc.pmdc_reg %></span>
+            </div>
+          </a>
+        <% }) %>
+      </div>
+    </div>
+  </section>
+</main>
+
+<%- include('../partials/footer') %>

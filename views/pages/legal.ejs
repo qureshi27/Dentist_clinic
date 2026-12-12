@@ -1,0 +1,25 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+
+<main>
+  <section class="subpage-hero">
+    <div class="container">
+      <span class="section-tag section-tag--dark"><%= docTag %></span>
+      <h1><%= docTitle %></h1>
+      <p>Smile Care Dental Clinic — Chaklala Scheme III, Rawalpindi, Pakistan.</p>
+    </div>
+  </section>
+
+  <section class="section-pad">
+    <div class="container" style="max-inline-size: 52rem; display: grid; gap: 1.25rem;">
+      <% sections.forEach((sec) => { %>
+        <article class="card-panel">
+          <h2 style="margin: 0 0 0.65rem; font-size: 1.25rem; color: var(--navy-950);"><%= sec.heading %></h2>
+          <p style="margin: 0; color: var(--ink-600);"><%= sec.body %></p>
+        </article>
+      <% }) %>
+    </div>
+  </section>
+</main>
+
+<%- include('../partials/footer') %>

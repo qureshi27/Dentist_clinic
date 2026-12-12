@@ -1,0 +1,45 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+
+<main>
+  <section class="subpage-hero">
+    <div class="container">
+      <span class="section-tag section-tag--dark"># Online Booking &amp; Tracker</span>
+      <h1>Schedule or <em>track</em> your visit</h1>
+      <p>Book a new chair slot at Smile Care Rawalpindi or look up your confirmation status using your reference code (e.g., SC-1041).</p>
+    </div>
+  </section>
+
+  <section class="section-pad">
+    <div class="container booking-grid">
+      <div class="card-panel">
+        <span class="section-tag"># Check Booking Status</span>
+        <h2 style="margin: 0 0 0.5rem; color: var(--navy-950);">Track Existing Appointment</h2>
+        <p style="margin: 0 0 1.25rem; color: var(--ink-600); font-size: 0.9375rem;">
+          Enter your booking code and the mobile number used during booking. (Try demo code <strong>SC-1041</strong> with phone <strong>0300-5128490</strong>.)
+        </p>
+
+        <form id="lookup-form" style="display: grid; gap: 1rem;">
+          <div class="field">
+            <label for="lookup-code">Booking Reference Code</label>
+            <input type="text" id="lookup-code" name="code" required placeholder="SC-1041" autocapitalize="characters">
+          </div>
+          <div class="field">
+            <label for="lookup-phone">Registered Phone Number</label>
+            <input type="tel" id="lookup-phone" name="phone" required placeholder="0300-5128490">
+          </div>
+          <button type="submit" class="btn btn--primary">Check Status</button>
+          <div id="lookup-result" class="form-status" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+
+      <div class="card-panel">
+        <span class="section-tag"># New Appointment</span>
+        <h2 id="appt-page-heading" style="margin: 0 0 1rem; color: var(--navy-950);">Book Your Rawalpindi Visit</h2>
+        <%- include('../partials/booking-form', { idPrefix: 'page', headingId: 'appt-page-heading', preService: preselectedServiceId, preDoctor: preselectedDoctorId }) %>
+      </div>
+    </div>
+  </section>
+</main>
+
+<%- include('../partials/footer') %>

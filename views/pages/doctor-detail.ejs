@@ -1,0 +1,44 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+
+<main>
+  <section class="subpage-hero">
+    <div class="container">
+      <span class="section-tag section-tag--dark"># Specialist Profile · <%= doctor.pmdc_reg %></span>
+      <h1><%= doctor.name %></h1>
+      <p><%= doctor.role %> · <%= doctor.credentials %></p>
+    </div>
+  </section>
+
+  <section class="section-pad">
+    <div class="container about-grid">
+      <div class="about-media" style="max-inline-size: 28rem;">
+        <img src="<%= doctor.image_url %>" alt="<%= doctor.name %>" style="aspect-ratio: 3 / 4;">
+      </div>
+
+      <div>
+        <span class="section-tag"># <%= doctor.specialty %></span>
+        <h2 class="section-title"><%= doctor.name %></h2>
+        <p style="font-size: 1.0625rem; color: var(--ink-600); margin-block: 1rem 1.5rem;"><%= doctor.bio %></p>
+
+        <div class="card-panel" style="margin-block-end: 1.5rem; display: grid; gap: 0.75rem;">
+          <div><strong>Credentials:</strong> <%= doctor.credentials %> (<%= doctor.pmdc_reg %>)</div>
+          <div><strong>Clinical Experience:</strong> <%= doctor.experience_years %>+ years</div>
+          <div><strong>Clinic Days (Rawalpindi):</strong> <%= doctor.schedule_days %></div>
+          <div><strong>Languages Spoken:</strong> <%= doctor.languages %></div>
+        </div>
+
+        <button
+          type="button"
+          class="btn btn--primary"
+          data-open-booking
+          data-doctor-id="<%= doctor.id %>"
+        >
+          Book with <%= doctor.name %>
+        </button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<%- include('../partials/footer') %>

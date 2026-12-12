@@ -1,0 +1,55 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+
+<main>
+  <section class="subpage-hero">
+    <div class="container">
+      <span class="section-tag section-tag--dark"># Care Services</span>
+      <h1>Comprehensive dental care for your <em>smile</em></h1>
+      <p>Filter treatments by specialty and explore clear procedure steps, chair duration, and upfront PKR pricing.</p>
+    </div>
+  </section>
+
+  <section class="section-pad">
+    <div class="container">
+      <div class="filter-pills" role="group" aria-label="Filter dental services by category">
+        <% categories.forEach((cat) => { %>
+          <button
+            type="button"
+            class="filter-pill"
+            data-filter-category="<%= cat %>"
+            aria-pressed="<%= selectedCategory === cat ? 'true' : 'false' %>"
+          >
+            <%= cat %>
+          </button>
+        <% }) %>
+      </div>
+
+      <div class="services-grid">
+        <% services.forEach((srv) => { %>
+          <a
+            href="/services/<%= srv.slug %>"
+            class="service-card"
+            data-service-category="<%= srv.category %>"
+            <%= selectedCategory !== 'All' && selectedCategory !== srv.category ? 'hidden' : '' %>
+          >
+            <div>
+              <div class="service-card-top">
+                <span class="service-code"><%= srv.code %> · <%= srv.category %></span>
+                <span class="service-price-chip"><%= srv.price_label %></span>
+              </div>
+              <h3><%= srv.title %></h3>
+              <p><%= srv.short_description %></p>
+            </div>
+            <div class="service-card-foot">
+              <span>~<%= srv.duration_minutes %> mins · Details</span>
+              <span class="service-arrow" aria-hidden="true">↗</span>
+            </div>
+          </a>
+        <% }) %>
+      </div>
+    </div>
+  </section>
+</main>
+
+<%- include('../partials/footer') %>

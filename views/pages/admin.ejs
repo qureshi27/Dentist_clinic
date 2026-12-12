@@ -1,0 +1,213 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+
+<main>
+  <section class="subpage-hero">
+    <div class="container">
+      <span class="section-tag section-tag--dark"># Clinic Management</span>
+      <h1>Smile Care <em>Staff Portal</em></h1>
+      <p>Manage Rawalpindi chair bookings, update patient visit statuses, and respond to clinic inquiries.</p>
+    </div>
+  </section>
+
+  <section class="section-pad">
+    <div class="container">
+      <% if (!authed) { %>
+        <div class="card-panel" style="max-inline-size: 28rem; margin-inline: auto;">
+          <h2 style="margin: 0 0 0.5rem; color: var(--navy-950);">Staff Sign In</h2>
+          <p style="margin: 0 0 1.25rem; color: var(--ink-600); font-size: 0.9375rem;">
+            Enter the clinic staff PIN to access live appointments and inquiries. (Demo PIN: <code>2026</code>)
+          </p>
+          <form id="admin-login-form" style="display: grid; gap: 1rem;">
+            <div class="field">
+              <label for="staff-pin">Staff PIN</label>
+              <input type="password" id="staff-pin" name="pin" required inputmode="numeric" placeholder="Enter PIN">
+            </div>
+            <button type="submit" class="btn btn--primary">Unlock Dashboard</button>
+            <div id="admin-login-status" class="form-status" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+
+        <script type="module">
+          const form = document.getElementById('admin-login-form');
+          const status = document.getElementById('admin-login-status');
+          form?.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const pin = form.pin.value;
+            const res = await fetch('/api/admin/login', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ pin })
+            });
+            const data = await res.json();
+            if (!res.ok) {
+              status.className = 'form-status is-visible form-status--error';
+              status.textContent = data.error || 'Invalid PIN';
+              return;
+            }
+            window.location.reload();
+          });
+        </script>
+      <% } else { %>
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-block-end: 1.5rem;">
+          <div class="filter-pills" style="margin-block-end: 0;">
+            <% ['All', 'Confirmed', 'Pending', 'Completed', 'Cancelled'].forEach((st) => { %>
+              <a
+                href="/admin?status=<%= st %>"
+                class="filter-pill <%= statusFilter === st ? 'is-active' : '' %>"
+              ><%= st %></a>
+            <% }) %>
+          </div>
+          <button type="button" id="admin-logout-btn" class="btn btn--outline btn--sm">Sign Out</button>
+        </div>
+
+        <div class="why-grid" style="margin-block-end: 2rem;">
+          <div class="card-panel">
+            <span class="field-hint">Total Appointments</span>
+            <div class="metric-val" id="stat-total"><%= stats.totalAppointments %></div>
+          </div>
+          <div class="card-panel">
+            <span class="field-hint">Confirmed Visits</span>
+            <div class="metric-val" id="stat-confirmed"><%= stats.confirmedCount %></div>
+          </div>
+          <div class="card-panel">
+            <span class="field-hint">Pending Review</span>
+            <div class="metric-val" id="stat-pending"><%= stats.pendingCount %></div>
+          </div>
+          <div class="card-panel">
+            <span class="field-hint">Unread Inquiries / Subscribers</span>
+            <div class="metric-val"><%= stats.unreadContacts %> / <%= stats.subscriberCount %></div>
+          </div>
+        </div>
+
+        <h2 style="margin: 0 0 0.85rem; color: var(--navy-950);">Appointments Queue</h2>
+        <div class="table-scroll" style="margin-block-end: 2.5rem;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Code</th>
+                <th>Patient</th>
+                <th>Phone</th>
+                <th>Service</th>
+                <th>Doctor</th>
+                <th>Date &amp; Time</th>
+                <th>Status</th>
+                <th>Update</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% if (!appointments.length) { %>
+                <tr><td colspan="8">No appointments match this status filter.</td></tr>
+              <% } %>
+              <% appointments.forEach((a) => { %>
+                <tr data-appt-row="<%= a.id %>">
+                  <td><code><%= a.booking_code %></code></td>
+                  <td><strong><%= a.patient_name %></strong></td>
+                  <td><%= a.patient_phone %></td>
+                  <td><%= a.service_title || 'General Checkup' %></td>
+                  <td><%= a.doctor_name || 'First Available' %></td>
+                  <td><%= a.appointment_date %> · <%= a.appointment_time %></td>
+                  <td><span class="status-badge status-badge--<%= a.status %> js-status-badge"><%= a.status %></span></td>
+                  <td>
+                    <select class="js-status-select" data-appt-id="<%= a.id %>" aria-label="Change status for <%= a.booking_code %>" style="padding: 0.35rem 0.5rem; border-radius: 6px; border: 1px solid #c5cadb;">
+                      <% ['Pending', 'Confirmed', 'Completed', 'Cancelled'].forEach((opt) => { %>
+                        <option value="<%= opt %>" <%= a.status === opt ? 'selected' : '' %>><%= opt %></option>
+                      <% }) %>
+                    </select>
+                  </td>
+                </tr>
+              <% }) %>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 style="margin: 0 0 0.85rem; color: var(--navy-950);">Patient Contact Inquiries</h2>
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Patient</th>
+                <th>Phone</th>
+                <th>Topic</th>
+                <th>Message</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% if (!contacts.length) { %>
+                <tr><td colspan="6">No contact messages submitted yet.</td></tr>
+              <% } %>
+              <% contacts.forEach((c) => { %>
+                <tr>
+                  <td><strong><%= c.name %></strong></td>
+                  <td><%= c.phone %></td>
+                  <td><%= c.subject %></td>
+                  <td style="max-inline-size: 24rem;"><%= c.message %></td>
+                  <td><span class="status-badge status-badge--<%= c.status %>" id="contact-badge-<%= c.id %>"><%= c.status %></span></td>
+                  <td>
+                    <% if (c.status === 'Unread') { %>
+                      <button type="button" class="btn btn--outline btn--sm js-mark-read" data-contact-id="<%= c.id %>">Mark Reviewed</button>
+                    <% } else { %>
+                      <span class="field-hint">Done</span>
+                    <% } %>
+                  </td>
+                </tr>
+              <% }) %>
+            </tbody>
+          </table>
+        </div>
+
+        <script type="module">
+          document.getElementById('admin-logout-btn')?.addEventListener('click', async () => {
+            await fetch('/api/admin/logout', { method: 'POST' });
+            window.location.reload();
+          });
+
+          document.querySelectorAll('.js-status-select').forEach((sel) => {
+            sel.addEventListener('change', async () => {
+              const id = sel.dataset.apptId;
+              const status = sel.value;
+              const res = await fetch(`/api/admin/appointments/${id}`, {
+                method: 'PATCH',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ status })
+              });
+              const data = await res.json();
+              if (res.ok) {
+                const row = document.querySelector(`[data-appt-row="${id}"]`);
+                const badge = row?.querySelector('.js-status-badge');
+                if (badge) {
+                  badge.textContent = status;
+                  badge.className = `status-badge status-badge--${status} js-status-badge`;
+                }
+                if (data.stats) {
+                  document.getElementById('stat-total').textContent = data.stats.totalAppointments;
+                  document.getElementById('stat-confirmed').textContent = data.stats.confirmedCount;
+                  document.getElementById('stat-pending').textContent = data.stats.pendingCount;
+                }
+              }
+            });
+          });
+
+          document.querySelectorAll('.js-mark-read').forEach((btn) => {
+            btn.addEventListener('click', async () => {
+              const id = btn.dataset.contactId;
+              const res = await fetch(`/api/admin/contacts/${id}`, { method: 'PATCH' });
+              if (res.ok) {
+                const badge = document.getElementById(`contact-badge-${id}`);
+                if (badge) {
+                  badge.textContent = 'Reviewed';
+                  badge.className = 'status-badge status-badge--Reviewed';
+                }
+                btn.replaceWith(Object.assign(document.createElement('span'), { className: 'field-hint', textContent: 'Done' }));
+              }
+            });
+          });
+        </script>
+      <% } %>
+    </div>
+  </section>
+</main>
+
+<%- include('../partials/footer') %>

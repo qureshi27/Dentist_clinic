@@ -1,0 +1,97 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+
+<main>
+  <section class="subpage-hero">
+    <div class="container">
+      <span class="section-tag section-tag--dark"># Contacts · Rawalpindi</span>
+      <h1>Visit Smile Care in <em>Chaklala Scheme III</em></h1>
+      <p>Easy access from Saddar, Gulistan Colony, Airport Road, and Bahria Town with dedicated ground-floor patient parking.</p>
+    </div>
+  </section>
+
+  <section class="section-pad">
+    <div class="container booking-grid">
+      <div style="display: grid; gap: 1.25rem;">
+        <article class="card-panel">
+          <span class="section-tag"># Clinic Address &amp; Hours</span>
+          <h2 style="margin: 0 0 0.75rem; color: var(--navy-950);">Smile Care Dental Centre</h2>
+          <p style="margin: 0 0 1rem; color: var(--ink-600);"><%= clinic.address %></p>
+          <div style="display: grid; gap: 0.5rem; font-size: 0.95rem; color: var(--ink-900);">
+            <div><strong>Reception Phone:</strong> <a href="tel:<%= clinic.phone.replace(/\s+/g, '') %>" style="color: var(--azure-600); font-weight: 600;"><%= clinic.phone %></a></div>
+            <div><strong>WhatsApp Desk:</strong> <%= clinic.whatsapp %></div>
+            <div><strong>Email:</strong> <a href="mailto:<%= clinic.email %>" style="color: var(--azure-600); font-weight: 600;"><%= clinic.email %></a></div>
+            <div><strong>Hours:</strong> <%= clinic.hoursWeekday %> · <%= clinic.hoursSunday %></div>
+          </div>
+          <div style="margin-block-start: 1.25rem; display: flex; flex-wrap: wrap; gap: 0.75rem;">
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=Chaklala+Scheme+3+Rawalpindi+Pakistan"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn--outline btn--sm"
+            >
+              Open in Google Maps ↗
+            </a>
+            <button type="button" class="btn btn--primary btn--sm" data-open-booking>Book Chair Slot</button>
+          </div>
+        </article>
+
+        <article class="card-panel" style="background: var(--periwinkle-100);">
+          <h3 style="margin: 0 0 0.5rem; color: var(--navy-950);">Urgent Dental Pain?</h3>
+          <p style="margin: 0; color: var(--ink-600); font-size: 0.9375rem;">
+            Call <strong><%= clinic.phone %></strong> directly for same-day urgent triage in Rawalpindi—covering severe toothache, swelling, lost fillings, or dental trauma.
+          </p>
+        </article>
+      </div>
+
+      <div class="card-panel">
+        <span class="section-tag"># Send a Message</span>
+        <h2 style="margin: 0 0 1rem; color: var(--navy-950);">Ask Reception a Question</h2>
+        <form id="contact-form" action="/api/contact" method="POST" novalidate>
+          <div class="form-grid">
+            <div class="field">
+              <label for="contact-name">Your Name <span aria-hidden="true">*</span></label>
+              <input type="text" id="contact-name" name="name" required minlength="2" autocomplete="name" placeholder="Bilal Ahmed" data-error="contact-name-err">
+              <div id="contact-name-err" class="error-msg">Error: Enter your name.</div>
+            </div>
+
+            <div class="field">
+              <label for="contact-phone">Phone / WhatsApp <span aria-hidden="true">*</span></label>
+              <input type="tel" id="contact-phone" name="phone" required pattern="[+\d\s()-]{7,20}" autocomplete="tel" placeholder="0300-5550148" data-error="contact-phone-err">
+              <div id="contact-phone-err" class="error-msg">Error: Enter a valid phone number.</div>
+            </div>
+
+            <div class="field field--full">
+              <label for="contact-email">Email Address (Optional)</label>
+              <input type="email" id="contact-email" name="email" autocomplete="email" placeholder="you@example.pk" data-error="contact-email-err">
+              <div id="contact-email-err" class="error-msg">Error: Enter a valid email address.</div>
+            </div>
+
+            <div class="field field--full">
+              <label for="contact-subject">Topic</label>
+              <select id="contact-subject" name="subject">
+                <option value="Treatment & Pricing Question">Treatment &amp; Pricing Question</option>
+                <option value="Orthodontics / Clear Aligners">Orthodontics / Clear Aligners</option>
+                <option value="Reschedule Existing Visit">Reschedule Existing Visit</option>
+                <option value="General Clinic Inquiry">General Clinic Inquiry</option>
+              </select>
+            </div>
+
+            <div class="field field--full">
+              <label for="contact-message">Message <span aria-hidden="true">*</span></label>
+              <textarea id="contact-message" name="message" required minlength="8" placeholder="How can our Rawalpindi dental team help?" data-error="contact-msg-err"></textarea>
+              <div id="contact-msg-err" class="error-msg">Error: Write at least 8 characters.</div>
+            </div>
+          </div>
+
+          <div style="margin-block-start: 1.15rem;">
+            <button type="submit" class="btn btn--primary">Send Inquiry</button>
+          </div>
+          <div class="form-status js-form-status" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<%- include('../partials/footer') %>

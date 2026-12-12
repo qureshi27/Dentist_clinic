@@ -1,0 +1,31 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+
+<main>
+  <section class="subpage-hero">
+    <div class="container">
+      <span class="section-tag section-tag--dark"># <%= article.category %> · <%= article.read_time %></span>
+      <h1><%= article.title %></h1>
+      <p>By <%= article.author_name %> · Published <%= article.published_date %></p>
+    </div>
+  </section>
+
+  <section class="section-pad">
+    <div class="container" style="max-inline-size: 52rem;">
+      <div class="about-media" style="margin-block-end: 2rem;">
+        <img src="<%= article.image_url %>" alt="<%= article.title %>">
+      </div>
+
+      <article class="card-panel" style="font-size: 1.0625rem; line-height: 1.8; color: var(--ink-900); white-space: pre-line;">
+        <%= article.content %>
+      </article>
+
+      <div style="margin-block-start: 2rem; display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between; align-items: center;">
+        <a href="/insights" class="btn btn--outline">← Back to All Insights</a>
+        <button type="button" class="btn btn--primary" data-open-booking>Book a Checkup</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<%- include('../partials/footer') %>

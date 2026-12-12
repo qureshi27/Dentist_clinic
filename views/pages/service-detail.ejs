@@ -1,0 +1,72 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+
+<main>
+  <section class="subpage-hero">
+    <div class="container">
+      <span class="section-tag section-tag--dark"># Service <%= service.code %> · <%= service.category %></span>
+      <h1><%= service.title %></h1>
+      <p><%= service.short_description %></p>
+    </div>
+  </section>
+
+  <section class="section-pad">
+    <div class="container booking-grid">
+      <div>
+        <span class="section-tag"># Clinical Overview</span>
+        <h2 class="section-title" style="font-size: clamp(1.65rem, 3vw, 2.35rem);">How we care for your <em><%= service.title.toLowerCase() %></em></h2>
+        <p style="color: var(--ink-600); font-size: 1.05rem; margin-block: 1rem 1.5rem;">
+          <%= service.full_description %>
+        </p>
+
+        <div class="card-panel" style="margin-block-end: 1.5rem;">
+          <h3 style="margin: 0 0 0.85rem; color: var(--navy-950);">What’s Included</h3>
+          <ul style="margin: 0; padding-inline-start: 1.25rem; display: grid; gap: 0.5rem; color: var(--ink-600);">
+            <% service.highlights.forEach((h) => { %>
+              <li><%= h %></li>
+            <% }) %>
+          </ul>
+        </div>
+
+        <div class="card-panel">
+          <h3 style="margin: 0 0 0.85rem; color: var(--navy-950);">Visit Walkthrough</h3>
+          <ol style="margin: 0; padding-inline-start: 1.25rem; display: grid; gap: 0.55rem; color: var(--ink-600);">
+            <% service.steps.forEach((st) => { %>
+              <li><%= st %></li>
+            <% }) %>
+          </ol>
+        </div>
+      </div>
+
+      <aside class="card-panel" style="border-color: var(--azure-500);">
+        <span class="service-code" style="display: inline-block; margin-block-end: 0.75rem;">TRANSPARENT ESTIMATE</span>
+        <div style="font-size: 2.25rem; font-weight: 800; color: var(--navy-950);"><%= service.price_label %></div>
+        <p style="margin: 0.35rem 0 1.25rem; color: var(--ink-600); font-size: 0.9375rem;">
+          Typical appointment duration: <strong><%= service.duration_minutes %> minutes</strong> at Smile Care, Chaklala Scheme III.
+        </p>
+        <button
+          type="button"
+          class="btn btn--primary"
+          style="inline-size: 100%;"
+          data-open-booking
+          data-service-id="<%= service.id %>"
+        >
+          Book <%= service.title %>
+        </button>
+
+        <hr style="border: 0; border-block-start: 1px solid var(--border-subtle); margin-block: 1.5rem;">
+        <h3 style="margin: 0 0 0.75rem; font-size: 1rem; color: var(--navy-950);">Other Treatments</h3>
+        <div style="display: grid; gap: 0.6rem;">
+          <% otherServices.forEach((o) => { %>
+            <a href="/services/<%= o.slug %>" style="display: flex; justify-content: space-between; padding: 0.65rem 0.85rem; border-radius: var(--radius-sm); background: var(--periwinkle-100); font-weight: 600; font-size: 0.9rem; color: var(--navy-950);">
+              <span><%= o.title %></span>
+              <span><%= o.price_label %></span>
+            </a>
+          <% }) %>
+        </div>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<%- include('../partials/footer') %>
