@@ -146,16 +146,16 @@ function createSeedData() {
       },
       {
         id: 2,
-        slug: 'dr-hamza-tariq',
-        name: 'Dr. Hamza Tariq',
-        role: 'Implant & Restorative Surgeon',
-        credentials: 'BDS, MDS (Oral Implantology)',
+        slug: 'dr-muhammad-awais',
+        name: 'Dr. Muhammad Awais',
+        role: 'FCPS Dentistry',
+        credentials: 'BDS, FCPS Dentistry',
         experience_years: 13,
-        specialty: 'Dental Implants & Full-Mouth Rehab',
-        bio: 'With over 1,400 successful implant placements across Rawalpindi and Islamabad, Dr. Hamza specializes in minimally invasive guided implants and natural ceramic crowns.',
+        specialty: 'Restorative, Implant & Cosmetic Dentistry',
+        bio: 'Lead dental specialist at Smile Care Rawalpindi, Dr. Muhammad Awais (FCPS Dentistry) combines minimally invasive restorative and implant dentistry with calm, patient-focused care.',
         languages: 'English, Urdu',
         schedule_days: 'Mon, Wed, Fri, Sat',
-        image_url: '/images/doctor-hamza.jpg',
+        image_url: '/images/doctor-awais.jpg',
         pmdc_reg: 'PMDC #39205-D',
         sort_order: 2
       },
@@ -230,7 +230,7 @@ function createSeedData() {
     ],
     testimonials: [
       { id: 1, patient_name: 'Zainab Tariq', treatment: 'Teeth Whitening & Scaling', location: 'Chaklala Scheme III, Rawalpindi', rating: 5, quote: 'The best dental experience I have ever had! Friendly staff, spotless sterilization, and completely pain-free whitening.', is_featured: 1 },
-      { id: 2, patient_name: 'Bilal Ahmed', treatment: 'Dental Implant', location: 'Bahria Town Phase 4, Rawalpindi', rating: 5, quote: 'Dr. Hamza explained every scan clearly and the implant procedure was gentler than a routine filling. Truly world-class care right here in Rawalpindi.', is_featured: 0 },
+      { id: 2, patient_name: 'Bilal Ahmed', treatment: 'Dental Implant', location: 'Bahria Town Phase 4, Rawalpindi', rating: 5, quote: 'Dr. Muhammad Awais explained every scan clearly and the implant procedure was gentler than a routine filling. Truly world-class care right here in Rawalpindi.', is_featured: 0 },
       { id: 3, patient_name: 'Hira Mansoor', treatment: 'Clear Aligners', location: 'Satellite Town, Rawalpindi', rating: 5, quote: 'From the 3D digital scan to monthly check-ins, Dr. Ayesha made my aligner journey effortless. My confidence in photos is completely transformed.', is_featured: 0 },
       { id: 4, patient_name: 'Usman Farooq', treatment: 'Root Canal Therapy', location: 'Saddar, Rawalpindi', rating: 5, quote: 'Came in with severe toothache on a Sunday morning and walked out pain-free in under an hour. Transparent PKR pricing with zero surprises.', is_featured: 0 }
     ],
